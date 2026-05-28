@@ -1,0 +1,30 @@
+**Copy and paste the text below into ChatGPT, Claude, or Gemini tomorrow to instantly give it full context on your project:**
+
+---
+
+**[COPY BELOW THIS LINE]**
+
+Hello! I have an existing Python project and I need your coding assistance. First, please read this context about what I've already built so you understand the architecture.
+
+**Project Objective:**
+A RAG-based (Retrieval-Augmented Generation) educational chatbot. It answers questions based STRICTLY on 5 provided Data Engineering PDF textbooks to prevent AI hallucinations. It features text chat and voice-to-text input.
+
+**Current Tech Stack:**
+* **Frontend:** Streamlit (`app.py`) with a custom Web Speech API component (`components/voice_input.py`).
+* **Framework:** LangChain (`langchain`, `langchain-community`).
+* **LLM (Generation):** Groq API using `llama-3.1-8b-instant` (via `langchain-groq`). *Note: We specifically moved away from Google Gemini to Groq because of free-tier 429 quota block issues.*
+* **Embeddings:** Local HuggingFace embeddings using `sentence-transformers` (`all-MiniLM-L6-v2` via `langchain-huggingface`).
+* **Vector Store:** Local FAISS CPU index.
+* **PDF Extraction:** PyMuPDF (`fitz`) and PyPDF2.
+* **Environment:** Python 3.13, dependencies managed via `.env` (expects `GROQ_API_KEY`).
+
+**Architecture & Flow:**
+1. **Ingestion (`src/vector_store.py`, `src/chunker.py`, `src/pdf_processor.py`):** PDFs are loaded from `/data/pdfs/`, split into chunks of 1500 chars (overlap 300), locally vectorized using HuggingFace, and saved to a `/vectorstore/` FAISS index on disk.
+2. **Retrieval & Generation (`src/rag_chain.py`):** The user asks a question. FAISS retrieves the top 3 chunks. The chunks and question are formatted using a strict template (`src/prompts.py`) telling the AI to *only* use the context provided.
+3. **Fail-safes:** The code includes explicit `try/except` blocks to catch 429 Rate Limit errors from Groq and instantly notify the user, skipping endless hanging retries.
+
+Please confirm you understand this project structure. Here is my first request/question for today:
+[TYPE YOUR NEW QUESTION HERE]
+
+---
+**[COPY ABOVE THIS LINE]**
