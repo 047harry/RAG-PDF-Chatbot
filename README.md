@@ -7,6 +7,7 @@ A RAG-powered (Retrieval-Augmented Generation) chatbot that answers Data Enginee
 ![LangChain](https://img.shields.io/badge/LangChain-1.3-green)
 ![Groq](https://img.shields.io/badge/Groq-Llama--3-orange?logo=meta)
 
+LIVE LINK: https://rag-pdf-chatbot-mej3qtrtncanq28km4c4sf.streamlit.app/
 ---
 
 ## ✨ Features
@@ -22,7 +23,6 @@ A RAG-powered (Retrieval-Augmented Generation) chatbot that answers Data Enginee
 | 💾 **Export Chat** | Download conversation as text file |
 
 ---
-LIVE LINK: https://rag-pdf-chatbot-mej3qtrtncanq28km4c4sf.streamlit.app/
 
 ## 🧱 Tech Stack
 
